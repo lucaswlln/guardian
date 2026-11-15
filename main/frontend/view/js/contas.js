@@ -1,4 +1,3 @@
-
 // Contas fictícias para testar a tela
 const contas = [
     {nome: "Google", email: "usuario@gmail.com", senha: "minhasenha123"},
@@ -82,29 +81,48 @@ mostrarContas();
 
 const btnAdicionarConta = document.getElementById("btnAdicionarConta");
 
+
+// Elementos do formulário
+const formularioConta = document.getElementById("formularioConta");
+
+const nomeConta = document.getElementById("nomeConta");
+const emailConta = document.getElementById("emailConta");
+const senhaConta = document.getElementById("senhaConta");
+
+const btnSalvarConta = document.getElementById("btnSalvarConta");
+const btnCancelarConta = document.getElementById("btnCancelarConta");
+
+// Abre o formulário
 btnAdicionarConta.addEventListener("click", () => {
+    formularioConta.style.display = "block";
+});
 
-    const nome = prompt("Qual é o nome do serviço?");
+// Fecha e limpa o formulário
+function fecharFormulario() {
+    formularioConta.style.display = "none";
 
-    if (!nome || nome.trim() === "") {
-        return;
-    }
+    nomeConta.value = "";
+    emailConta.value = "";
+    senhaConta.value = "";
+}
 
-    const email = prompt("Qual é o e-mail ou usuário da conta?");
+// Cancela o cadastro
+btnCancelarConta.addEventListener("click", fecharFormulario);
 
-    if (!email || email.trim() === "") {
-        return;
-    }
+// Salva uma nova conta
+btnSalvarConta.addEventListener("click", () => {
+    const nome = nomeConta.value.trim();
+    const email = emailConta.value.trim();
+    const senha = senhaConta.value;
 
-    const senha = prompt("Qual é a senha da conta?");
-
-    if (!senha || senha.trim() === "") {
+    if (!nome || !email || !senha) {
+        alert("Preencha todos os campos!");
         return;
     }
 
     const novaConta = {
-        nome: nome.trim(),
-        email: email.trim(),
+        nome: nome,
+        email: email,
         senha: senha
     };
 
@@ -112,4 +130,6 @@ btnAdicionarConta.addEventListener("click", () => {
 
     campoPesquisa.value = "";
     mostrarContas();
+
+    fecharFormulario();
 });
