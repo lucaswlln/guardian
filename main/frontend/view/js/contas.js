@@ -78,5 +78,38 @@ campoPesquisa.addEventListener("input", () => {
     mostrarContas(contasFiltradas);
 });
 
-
 mostrarContas();
+
+const btnAdicionarConta = document.getElementById("btnAdicionarConta");
+
+btnAdicionarConta.addEventListener("click", () => {
+
+    const nome = prompt("Qual é o nome do serviço?");
+
+    if (!nome || nome.trim() === "") {
+        return;
+    }
+
+    const email = prompt("Qual é o e-mail ou usuário da conta?");
+
+    if (!email || email.trim() === "") {
+        return;
+    }
+
+    const senha = prompt("Qual é a senha da conta?");
+
+    if (!senha || senha.trim() === "") {
+        return;
+    }
+
+    const novaConta = {
+        nome: nome.trim(),
+        email: email.trim(),
+        senha: senha
+    };
+
+    contas.push(novaConta);
+
+    campoPesquisa.value = "";
+    mostrarContas();
+});
