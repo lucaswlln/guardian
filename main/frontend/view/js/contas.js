@@ -7,7 +7,6 @@ const contas = [
 
 const listaContas = document.getElementById("contas");
 
-
 function mostrarContas(lista = contas) {
     listaContas.innerHTML = "";
 
@@ -29,13 +28,42 @@ function mostrarContas(lista = contas) {
         const senha = document.createElement("p");
         senha.textContent = "Senha: ••••••••";
 
+        const btnVisualizar = document.createElement("button");
+        btnVisualizar.textContent = "Mostrar senha";
+
+        btnVisualizar.addEventListener("click", () => {
+            if (senha.textContent === "Senha: ••••••••") {
+                senha.textContent = "Senha: " + conta.senha;
+                btnVisualizar.textContent = "Ocultar senha";
+            } else {
+                senha.textContent = "Senha: ••••••••";
+                btnVisualizar.textContent = "Mostrar senha";
+            }
+        });
+
+        const btnCopiar = document.createElement("button");
+        btnCopiar.textContent = "Copiar senha";
+
+        btnCopiar.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(conta.senha);
+                btnCopiar.textContent = "Copiado!";
+            } catch (erro) {
+                btnCopiar.textContent = "Erro ao copiar";
+                console.error("Não foi possível copiar a senha:", erro);
+            }
+        });
+
         cartao.appendChild(nome);
         cartao.appendChild(email);
         cartao.appendChild(senha);
+        cartao.appendChild(btnVisualizar);
+        cartao.appendChild(btnCopiar);
 
         listaContas.appendChild(cartao);
     });
 }
+
 
 const campoPesquisa = document.getElementById("pesquisarConta");
 
