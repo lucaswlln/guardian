@@ -347,3 +347,69 @@ div#logout {
 #btnCancelarConta {
     background-color: var(--line) !important;
 }
+
+
+
+/* CARTÕES DE CONTAS */
+.cartaoConta {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.cartaoConta:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.cartaoConta h3 {
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 18px;
+    margin: 0;
+}
+
+.cartaoConta p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* BOTÕES DOS CARTÕES */
+.cartaoConta button {
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+
+    background: #172554;
+    color: var(--text);
+
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cartaoConta button:hover {
+    border-color: var(--cyan);
+    background: #1e3a5f;
+}
+
+#contas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}

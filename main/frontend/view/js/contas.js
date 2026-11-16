@@ -7,6 +7,12 @@ const contas = [
 const listaContas = document.getElementById("contas");
 let contaEditando = null;
 
+const btnContas = document.getElementById("btnPerfil");
+
+btnContas.addEventListener("click", () => {
+    window.location.href = "telaPerfil.html";
+});
+
 function mostrarContas(lista = contas) {
     listaContas.innerHTML = "";
 
