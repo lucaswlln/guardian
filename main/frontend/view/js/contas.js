@@ -5,6 +5,7 @@ const contas = [
     {nome: "GitHub", email: "usuario@email.com", senha: "github789"} ];
 
 const listaContas = document.getElementById("contas");
+let contaEditando = null;
 
 function mostrarContas(lista = contas) {
     listaContas.innerHTML = "";
@@ -53,11 +54,53 @@ function mostrarContas(lista = contas) {
             }
         });
 
+        const btnEditar = document.createElement("button")
+        btnEditar.textContent = "Editar";
+
+        btnEditar.addEventListener("click", () => {
+            contaEditando = conta;
+
+            nomeConta.value = conta.nome;
+            emailConta.value = conta.email;
+            senhaConta.value = conta.senha;
+
+            formularioConta.style.display = "block";
+        })
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.textContent = "Excluir";
+
+        btnExcluir.addEventListener("click", () => {
+            const confirmar = confirm(
+                `Deseja realmente excluir a conta ${conta.nome}?`
+            );
+
+            if (confirmar) {
+                const indice = contas.indexOf(conta);
+
+                if (indice !== -1) {
+                    contas.splice(indice, 1);
+                }
+
+                mostrarContas(
+                    contas.filter((item) => {
+                        const pesquisa = campoPesquisa.value.toLowerCase();
+
+                        return item.nome.toLowerCase().includes(pesquisa) ||
+                            item.email.toLowerCase().includes(pesquisa);
+                    })
+                );
+            }
+        });
+
+
         cartao.appendChild(nome);
         cartao.appendChild(email);
         cartao.appendChild(senha);
         cartao.appendChild(btnVisualizar);
         cartao.appendChild(btnCopiar);
+        cartao.appendChild(btnExcluir);
+        cartao.appendChild(btnEditar);
 
         listaContas.appendChild(cartao);
     });
@@ -104,12 +147,14 @@ function fecharFormulario() {
     nomeConta.value = "";
     emailConta.value = "";
     senhaConta.value = "";
+
+    contaEditando = null;   
 }
 
 // Cancela o cadastro
 btnCancelarConta.addEventListener("click", fecharFormulario);
 
-// Salva uma nova conta
+// Salva uma nova conta ou atualiza uma existente
 btnSalvarConta.addEventListener("click", () => {
     const nome = nomeConta.value.trim();
     const email = emailConta.value.trim();
@@ -120,13 +165,23 @@ btnSalvarConta.addEventListener("click", () => {
         return;
     }
 
-    const novaConta = {
-        nome: nome,
-        email: email,
-        senha: senha
-    };
+    if (contaEditando) {
+        // Atualiza os dados da conta selecionada
+        contaEditando.nome = nome;
+        contaEditando.email = email;
+        contaEditando.senha = senha;
 
-    contas.push(novaConta);
+        contaEditando = null;
+    } else {
+        // Cadastra uma nova conta
+        const novaConta = {
+            nome: nome,
+            email: email,
+            senha: senha
+        };
+
+        contas.push(novaConta);
+    }
 
     campoPesquisa.value = "";
     mostrarContas();
