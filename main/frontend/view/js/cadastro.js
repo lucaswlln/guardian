@@ -1,5 +1,3 @@
-import { GUARDIAN_URL } from "../config.js";
-
 (() => {
   const form = document.getElementById("signup-form");
   const fields = {
@@ -7,32 +5,62 @@ import { GUARDIAN_URL } from "../config.js";
     username: form.elements.username,
     password: form.elements.password,
     confirm: form.elements.confirm,
+    role: form.elements.role,
+    institution: form.elements.institution,
   };
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const USERNAME_RE = /^[A-Za-z0-9_.]{3,20}$/;
 
   // Cada validador devolve uma mensagem de erro, ou "" quando o valor é válido.
   const validators = {
     email(emailCadastro) {
       if (!emailCadastro) return "Digite seu email";
-      return EMAIL_RE.test(emailCadastro) ? "" : "Digite um email válido, como: exemplo@guardian.com";
+      return EMAIL_RE.test(emailCadastro) ? "" : "Digite um email válido, como: exemplo@email.com";
     },
-    username(usuarioCadastro) {
-      if (!usuarioCadastro) return "Escolha um nome de usuário";
-      return USERNAME_RE.test(usuarioCadastro)
+    username(nome) {
+      if (!nome) return "Digite seu nome completo";
+      return nome.length >=3 && nome.length <= 100
         ? ""
         : "Use 3 a 20 caracteres: letras, números, _ ou .";
     },
     password(senhaCadastro) {
-      if (!senhaCadastro) return "Crie uma Senha Mestra";
+      if (!senhaCadastro) return "Crie uma Senha";
       return senhaCadastro.length >= 8 ? "" : "Use pelo menos 8 caracteres";
     },
     confirm(confirmaCadastro) {
-      if (!confirmaCadastro) return "Repita sua Senha Mestre";
+      if (!confirmaCadastro) return "Repita sua Senha";
       return confirmaCadastro === fields.password.value ? "" : "As senhas não coincidem";
     },
+    role(roleCadastro) {
+      if (!fields.role.value) {
+        return "Escolha um tipo de usuário";
+      }
+      return "";
+    },
+    institution(institutionCadastro) {
+      if (fields.role.value === 'instituicao' && !institutionCadastro) {
+        return "Digite o nome da instituição";
+      }
+      return "";
+    }
   };
+
+  const  institutionField = document.getElementById("institution-field");
+
+  fields.role.addEventListener("change", () => {
+    const isInstitution = fields.role.value === "instituicao";
+
+    institutionField.hidden = !isInstitution;
+    fields.institution.required  = isInstitution;
+
+    if (!isInstitution) {
+      fields.institution.value = "";
+      setState("institution", "");
+    }
+
+    validate("role");
+  });
+  fields.role.addEventListener("blur", () => validate("role"));
 
   function setState(name, message) {
     const wrapper = form.querySelector(`[data-field="${name}"]`);
@@ -55,13 +83,25 @@ import { GUARDIAN_URL } from "../config.js";
   // Valida ao sair do campo e revalida enquanto digita, se já houver erro.
   Object.keys(fields).forEach((name) => {
     const input = fields[name];
-    input.addEventListener("blur", () => validate(name));
+
+    input.addEventListener("blur", () => {
+      if (name === "institution" && fields.role.value !== "instituicao") return;
+      validate(name);
+    });
+
     input.addEventListener("input", () => {
       const wrapper = form.querySelector(`[data-field="${name}"]`);
-      if (wrapper.classList.contains("is-invalid")) validate(name);
+
+      if (wrapper.classList.contains("is-invalid")) {
+        validate(name);
+      }
+
       if (name === "password") {
         updateStrength(input.value);
-        if (fields.confirm.value) validate("confirm");
+
+      if (fields.confirm.value) {
+          validate("confirm");
+        }
       }
     });
   });
@@ -92,50 +132,35 @@ import { GUARDIAN_URL } from "../config.js";
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const results = Object.keys(fields).map((name) => validate(name));
-    const firstInvalid = Object.keys(fields).find((_, i) => !results[i]);
+    const results = Object.keys(fields).map((name) => {
+      if (name === "institution" && fields.role.value !== "instituicao") {
+        return true;
+      }
+
+    return validate(name);
+  });
+
+    const firstInvalid = Object.keys(fields).find((name, index) => {
+      return !results[index];
+    });
+
     if (firstInvalid) {
       fields[firstInvalid].focus();
       return;
     }
 
-    const submit = form.querySelector(".btn");
-    submit.disabled = true;
-
     // TODO: enviar para o back-end. Nunca enviar a senha em texto puro sem HTTPS.
     const payload = {
       email: fields.email.value.trim(),
       username: fields.username.value.trim(),
+      role: fields.role.value,
+      institution: fields.role.value === "instituicao" ? fields.institution.value.trim() : null,
       password: fields.password.value,
     };
+
     console.log("Cadastro válido:", { ...payload, password: "••••••••" });
-
-    submit.disabled = false;
-
-    fetch(`${GUARDIAN_URL}/cadastrar`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("Erro ao cadastrar usuário");
-        }
-        const contentType = response.headers.get("content-type");
-        if (contentType && contentType.includes("application/json")) {
-          return response.json();
-        }
-        return response.text();
-      })
-      .then(data => {
-        console.log("Cadastro realizado:", data);
-        alert("Cadastro realizado com sucesso!");
-        window.location.href = "login.html";
-      })
-      .catch(error => {
-        console.error("Erro na requisição:", error);
-      });
-  });
+  
+    alert("Validação concluída! Cadastro pronto para integração com o Strapi.");
+});
 })();
+
