@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "doacoes",
+  "info": {
+    "singularName": "doacao",
+    "pluralName": "doacoes",
+    "displayName": "Doacao",
+    "description": "Alimentos disponíveis para doação cadastrados por doadores"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "alimento": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "quantidade": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "validade": {
+      "type": "date",
+      "required": true
+    },
+    "localRetirada": {
+      "type": "string",
+      "required": true,
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "disponivel",
+        "esgotada",
+        "cancelada"
+      ],
+      "default": "disponivel",
+      "required": true
+    },
+    "doador": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "solicitacoes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::solicitacao.solicitacao",
+      "mappedBy": "doacao"
+    }
+  }
+}

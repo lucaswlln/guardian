@@ -4,13 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mesa Solidária - Cadastro</title>
-  <link rel="icon" type="image/png" href="../images/MesaSolidariaIcon.png">
+  <link rel="icon" type="image/png" href="../images/Mesa Solidária_ Comunidade que Alimenta.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style/cadastro.css">
 </head>
 <body>
+  <header class="auth-topbar">
+    <a class="auth-topbar__brand" href="index.html">MESA SOLIDÁRIA</a>
+    <nav class="auth-topbar__nav" aria-label="Navegação principal">
+      <a href="index.html">Doações disponíveis</a>
+      <a href="login.html">Entrar</a>
+    </nav>
+  </header>
   <main class="page">
 
     <section class="panel">
@@ -101,7 +108,9 @@
           Ao criar sua conta, você estará contribuindo com uma rede que conecta pessoas dispostas a doar alimentos a instituições que precisam recebê-los.
         </p>
 
-        <button type="submit" class="btn">
+        <p class="form-feedback" id="signup-feedback" role="status" aria-live="polite" hidden></p>
+
+        <button type="submit" class="btn" id="signup-submit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           CRIAR CONTA
         </button>

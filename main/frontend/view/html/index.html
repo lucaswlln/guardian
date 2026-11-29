@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mesa Solidária — Doações Disponíveis</title>
+  <link rel="icon" type="image/png" href="../images/Mesa Solidária_ Comunidade que Alimenta.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/publicStyle.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">
+        <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" alt="Logo Mesa Solidária">
+        <span>MESA SOLIDÁRIA</span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Menu principal">
+        <a href="index.html" class="nav-link is-active">Doações disponíveis</a>
+        <a href="minhasDoacoes.html" class="nav-link" id="navMinhasDoacoes" hidden>Minhas doações</a>
+        <a href="minhasSolicitacoes.html" class="nav-link" id="navMinhasSolicitacoes" hidden>Minhas solicitações</a>
+        <a href="telaPerfil.html" class="nav-link" id="navPerfil" hidden>Meu perfil</a>
+        <a href="login.html" class="nav-btn nav-btn--ghost" id="navEntrar">Entrar</a>
+        <a href="cadastro.html" class="nav-btn nav-btn--primary" id="navCadastrar">Cadastrar</a>
+        <span class="nav-user" id="navUserLabel" hidden></span>
+        <button type="button" class="nav-btn nav-btn--danger" id="navSair" hidden>Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero__text">
+        <span class="hero__badge">Solidariedade que alimenta</span>
+        <h1>Conectando doadores de alimentos a instituições que mais precisam</h1>
+        <p>
+          A Mesa Solidária combate o desperdício de alimentos e contribui para reduzir a insegurança alimentar.
+          Consulte os alimentos disponíveis para retirada ou cadastre-se para doar ou solicitar.
+        </p>
+        <div class="hero__actions" id="heroActions">
+          <a href="cadastro.html" class="btn-primary">Quero participar</a>
+          <a href="#lista-doacoes" class="btn-secondary">Ver doações disponíveis</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" alt="Comunidade Mesa Solidária">
+      </div>
+    </section>
+
+    <section class="catalog" id="lista-doacoes">
+      <div class="catalog__header">
+        <div>
+          <h2 id="catalogTitle">Doações disponíveis para retirada</h2>
+          <p id="catalogSubtitle">Alimentos cadastrados por doadores da comunidade.</p>
+        </div>
+        <div class="catalog__controls">
+          <input type="search" id="buscaDoacoes" class="search-input" placeholder="Buscar por alimento ou local..." aria-label="Buscar doações">
+        </div>
+      </div>
+
+      <p class="feedback-banner" id="publicFeedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="donations-grid" id="donationsGrid">
+        <p class="loading-text">Carregando doações...</p>
+      </div>
+    </section>
+
+    <!-- Seção exibida exclusivamente para o terceiro papel (Moderador) -->
+    <section class="catalog" id="moderacaoSection" hidden>
+      <div class="catalog__header">
+        <div>
+          <h2>Solicitações registradas na plataforma</h2>
+          <p>Visão de acompanhamento do moderador (somente leitura).</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Alimento</th>
+              <th>Instituição</th>
+              <th>Quantidade solicitada</th>
+              <th>Data</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="moderacaoSolicitacoesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para instituição solicitar alimento -->
+  <div class="modal-backdrop" id="modalSolicitacao" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalSolicitacaoTitulo">
+      <h3 id="modalSolicitacaoTitulo">Solicitar alimento</h3>
+      <p class="modal-sub" id="modalSolicitacaoResumo"></p>
+
+      <form id="formSolicitacao">
+        <input type="hidden" id="solicitacaoDoacaoId">
+        <div class="modal-field">
+          <label for="solicitacaoQuantidade">Quantidade desejada</label>
+          <input type="number" id="solicitacaoQuantidade" min="1" step="1" required>
+        </div>
+        <p class="feedback-banner" id="modalFeedback" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelarModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnConfirmarSolicitacao">Enviar solicitação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Mesa Solidária — Conectando solidariedade e combate ao desperdício de alimentos.</p>
+  </footer>
+
+  <script type="module" src="../js/index.js"></script>
+</body>
+</html>

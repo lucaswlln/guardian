@@ -16,11 +16,9 @@
   <section class="left"> <!-- Parte esquerda da tela (a parte que não é o card de login) -->
     <span class="shape a"></span><span class="shape b"></span> <!-- Uns losangos no fundo da tela-->
 
-    <div class="brand"> <!-- logo e nome Guardian -->
-      <div class="logo" aria-hidden="true">
-        <img src="../images/GuardianHeroSimplified.png" alt="Logo" style="border-radius: 50%"> <!-- img logo-->
-      </div>
-      <span class="brand-name">MESA SOLIDÁRIA</span>
+    <div class="brand"> <!-- logo e nome Mesa Solidária -->
+      <a class="brand-name brand-link" href="index.html">MESA SOLIDÁRIA</a>
+      <a class="nav-pill" href="index.html">Ver doações disponíveis</a>
     </div>
 
     <div class="hero"> <!-- Conteúdo principal da parte esquerda -->
@@ -69,7 +67,9 @@
           <a class="link" id="esqueceuSenha" href="#">Esqueceu a senha?</a>
         </div> -->
 
-        <button class="btn" type="submit">
+        <p class="form-feedback" id="login-feedback" role="status" aria-live="polite" hidden></p>
+
+        <button class="btn" type="submit" id="login-submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
           Entrar na minha conta
         </button>
@@ -81,7 +81,7 @@
 
 </div>
 
-<script src="../js/Login.js"></script>
+<script type="module" src="../js/Login.js"></script>
 </body>
 </html>
 

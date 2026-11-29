@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Mesa Solidária - Meu Perfil</title>
-    <link rel="icon" href="../images/MesaSolidariaIcon.png" type="image/png">
+    <link rel="icon" href="../images/Mesa Solidária_ Comunidade que Alimenta.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,81 +13,83 @@
 <body>
     <div class="container">
 
-        <section id="sidebar"> <!-- SIDEBAR -->
-            <div id = "logo">
-                <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" alt="imagem da logo">
+        <section id="sidebar">
+            <div id="logo">
+                <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" alt="Logo Mesa Solidária">
                 <p class="titulos"><b>MESA SOLIDÁRIA</b></p>
             </div>
 
-            <div id="menu">
-                <button class="botaoSelecionado" id="btnPerfil">
-                    Meu perfil
+            <nav id="menu" aria-label="Menu principal">
+                <button class="botaoSidebar" id="btnInicio" type="button">
+                    Doações disponíveis
                 </button>
 
-                <button class="botaoSidebar" id="btnDoacoes">
+                <button class="botaoSidebar" id="btnDoacoes" type="button">
                     Minhas doações
                 </button>
 
-                <button class="botaoSidebar" id="btnSolicitacoes">
+                <button class="botaoSidebar" id="btnSolicitacoes" type="button">
                     Minhas solicitações
                 </button>
-            </div>
 
-            <div id = "logout">
-                <button class="botaoSidebar" id="btnSair">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <button class="botaoSelecionado" id="btnPerfil" type="button">
+                    Meu perfil
+                </button>
+            </nav>
+
+            <div id="logout">
+                <button class="botaoSidebar" id="btnSair" type="button">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 5.25L15.75 9L12 12.75M15.75 9H6.75M6.75 15.75H3.75C3.35218 15.75 2.97064 15.592 2.68934 15.3107C2.40804 15.0294 2.25 14.6478 2.25 14.25V3.75C2.25 3.35218 2.40804 2.97064 2.68934 2.68934C2.97064 2.40804 3.35218 2.25 3.75 2.25H6.75" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
                     </svg>
-
                     Sair
                 </button>
             </div>
         </section>
 
         <section id="corpo">
-            <div class="titulos" id="cabecalho"> <!-- CABEÇALHO -->
+            <div class="titulos" id="cabecalho">
                 Edite suas informações de perfil
             </div>
 
-            <div class = "perfil">
-                <img src="../images/GuardianHero.png" alt="Foto de perfil do usuário" id="imagemPerfil">
+            <div class="perfil">
+                <img src="../images/avatarPerfil2.png" alt="Foto de perfil do usuário" id="imagemPerfil">
                 <div>
-                    <p class="titulos" id="nomeUsuario">Nome do usuário</p>
+                    <p class="titulos" id="nomeUsuario">Carregando...</p>
+                    <p class="perfil-meta" id="papelUsuario"></p>
                     <div>
                         <button id="trocarIMG" type="button">
-                            Trocar foto de perfil
+                            Trocar avatar de perfil
                         </button>
                     </div>
                 </div>
             </div>
-
 
             <div id="fundoModal" class="oculto">
                 <div class="painel-avatares" id="painelAvatares">
                     <h3>Escolha seu avatar</h3>
 
                     <div class="opcoes-avatares">
-                        <img src="../images/GuardianHero.png" alt="Avatar Homem" class="imgAvatar">
-                        <img src="../images/GuardianHeroF.png" alt="Avatar Mulher" class="imgAvatar">
-                        <img src="../images/GuardianRobot.png" alt="Avatar Robô" class="imgAvatar">
+                        <img src="../images/avatarPerfil.png" data-avatar="avatarPerfil.png" alt="Avatar 1" class="imgAvatar">
+                        <img src="../images/avatarPerfil2.png" data-avatar="avatarPerfil2.png" alt="Avatar 2" class="imgAvatar">
+                        <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" data-avatar="Mesa Solidária_ Comunidade que Alimenta.png" alt="Logo Mesa Solidária" class="imgAvatar">
                     </div>
                 </div>
             </div>
 
-            <div id = "blocos">
-                <div id = "info">
-                    <p id="emailUsuario">Email: (email do usuario)</p>
+            <div id="blocos">
+                <div id="info">
+                    <p id="emailUsuario">Email: -</p>
+                    <p id="instituicaoUsuario" hidden></p>
                     <p>Alterar Senha:</p>
-                    <form action="" method="post" id="formAlterarSenha">
+                    <form id="formAlterarSenha">
                         <input type="password" name="senhaAtual" class="inputs" placeholder="Senha atual" autocomplete="current-password" required>
-                        <input type="password" name="novaSenha" class="inputs" placeholder="Nova senha" autocomplete="new-password" required>
+                        <input type="password" name="novaSenha" class="inputs" placeholder="Nova senha (mínimo 8 caracteres)" autocomplete="new-password" minlength="8" required>
                         <input type="password" name="confirmarSenha" class="inputs" placeholder="Confirmar nova senha" autocomplete="new-password" required>
-                        <button type="submit" class="buttons">Alterar senha</button>
+                        <p class="feedback-msg" id="perfilFeedback" role="status" aria-live="polite" hidden></p>
+                        <button type="submit" class="buttons" id="btnAlterarSenha">Alterar senha</button>
                     </form>
                 </div>
-
-                <div class="linhaVertical"></div>
-
             </div>
 
         </section>

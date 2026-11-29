@@ -45,8 +45,63 @@ svg {
 }
 
 /* ---------- Layout centralizado ---------- */
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.auth-topbar__brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.auth-topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.auth-topbar__nav a {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.auth-topbar__nav a:hover {
+  text-decoration: underline;
+}
+
+.form-feedback {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.form-feedback.is-error {
+  background: rgba(220, 100, 100, 0.12);
+  border: 1px solid rgba(220, 100, 100, 0.4);
+  color: #a63434;
+}
+
+.form-feedback.is-success {
+  background: rgba(91, 155, 112, 0.14);
+  border: 1px solid rgba(91, 155, 112, 0.45);
+  color: var(--primary);
+}
+
 .page {
-  min-height: 100vh;
+  min-height: calc(100vh - 60px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,7 +368,34 @@ svg {
   outline-offset: 3px;
   border-radius: 4px;
 }
+#role {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
 
+    padding: 12px 42px 12px 14px;
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #333B34;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Placeholder */
+#role:invalid {
+    color: #333B34;
+}
+
+/* Opções */
+#role option {
+    background-color: #ffffff;
+    color: #333B34;
+}
 /* ---------- Responsividade ---------- */
 @media (max-width: 600px) {
   .page {

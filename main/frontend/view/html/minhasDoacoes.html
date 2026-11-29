@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mesa Solidária - Minhas Doações</title>
+    <link rel="icon" href="../images/Mesa Solidária_ Comunidade que Alimenta.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style/telaPerfilStyle.css">
+</head>
+<body>
+    <div class="container">
+        <section id="sidebar">
+            <div id="logo">
+                <img src="../images/Mesa Solidária_ Comunidade que Alimenta.png" alt="Logo Mesa Solidária">
+                <p class="titulos"><b>MESA SOLIDÁRIA</b></p>
+            </div>
+
+            <nav id="menu" aria-label="Menu principal">
+                <button class="botaoSidebar" id="btnInicio" type="button">
+                    Doações disponíveis
+                </button>
+
+                <button class="botaoSelecionado" id="btnDoacoes" type="button">
+                    Minhas doações
+                </button>
+
+                <button class="botaoSidebar" id="btnSolicitacoes" type="button">
+                    Minhas solicitações
+                </button>
+
+                <button class="botaoSidebar" id="btnPerfil" type="button">
+                    Meu perfil
+                </button>
+            </nav>
+
+            <div id="logout">
+                <button class="botaoSidebar" id="btnSair" type="button">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 5.25L15.75 9L12 12.75M15.75 9H6.75M6.75 15.75H3.75C3.35218 15.75 2.97064 15.592 2.68934 15.3107C2.40804 15.0294 2.25 14.6478 2.25 14.25V3.75C2.25 3.35218 2.40804 2.97064 2.68934 2.68934C2.97064 2.40804 3.35218 2.25 3.75 2.25H6.75" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Sair
+                </button>
+            </div>
+        </section>
+
+        <section id="corpo">
+            <div class="titulos" id="cabecalho">
+                Minhas Doações
+            </div>
+
+            <div class="workspace-section">
+                <div class="workspace-header">
+                    <div>
+                        <h2>Alimentos cadastrados por você</h2>
+                        <p>Cadastre novas doações, edite informações e responda às solicitações das instituições.</p>
+                    </div>
+                    <button type="button" class="btn-primary" id="btnNovaDoacao">+ Cadastrar nova doação</button>
+                </div>
+
+                <p class="feedback-msg" id="doacoesFeedback" role="status" aria-live="polite" hidden></p>
+
+                <div class="panel-card" id="formDoacaoCard" hidden>
+                    <h3 id="formDoacaoTitulo">Nova doação</h3>
+                    <form id="formDoacao">
+                        <input type="hidden" id="doacaoEditId">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="doacaoAlimento">Nome do alimento</label>
+                                <input type="text" id="doacaoAlimento" class="inputs" placeholder="Ex.: Cestas básicas (10kg)" required minlength="2" maxlength="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="doacaoQuantidade">Quantidade disponível</label>
+                                <input type="number" id="doacaoQuantidade" class="inputs" min="1" step="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doacaoValidade">Validade</label>
+                                <input type="date" id="doacaoValidade" class="inputs" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="doacaoLocal">Local de retirada</label>
+                                <input type="text" id="doacaoLocal" class="inputs" placeholder="Ex.: Rua Central, 100 - Quixadá" required minlength="3" maxlength="200">
+                            </div>
+                            <div class="form-group" id="doacaoStatusGroup" hidden>
+                                <label for="doacaoStatus">Status da doação</label>
+                                <select id="doacaoStatus" class="inputs">
+                                    <option value="disponivel">Disponível</option>
+                                    <option value="esgotada">Esgotada</option>
+                                    <option value="cancelada">Cancelada</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="btnSalvarDoacao">Salvar doação</button>
+                            <button type="button" class="btn-secondary" id="btnCancelarForm">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="cards-stack" id="listaMinhasDoacoes">
+                    <div class="empty-state">Carregando suas doações...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="../js/minhasDoacoes.js"></script>
+</body>
+</html>
