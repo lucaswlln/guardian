@@ -1,5 +1,3 @@
-import { GUARDIAN_URL } from "../config.js";
-
 const botaoTrocar = document.querySelector('#trocarIMG');
 const fundoModal = document.querySelector('#fundoModal');
 
@@ -19,26 +17,50 @@ document.addEventListener('keydown', (evento) => {
     }
 });
 
-const email = document.querySelector('#emailUsuario');
-const qtdContas = document.querySelector('#qtdContas');
-const cabecalhoNome = document.querySelector('#cabecalho');
+const imagemPerfil = document.querySelector('#imagemPerfil');
+const avatares = document.querySelectorAll('.imgAvatar');
 
-fetch(`${GUARDIAN_URL}/usuario/info`, {
-    credentials: "include"
-})
-    .then(resposta => {
-        if (!resposta.ok) {
-            throw new Error(`Erro HTTP: ${resposta.status}`);
-        }
+// mantem salvo o avatar q foi escolhido pra quando der refresh, ele manter
+const avatarSalvo = localStorage.getItem('avatarPerfil');
 
-        return resposta.json();
-    })
-    .then(info => {
-        email.textContent = `Email: ${info.emailUsuario}`;
-        qtdContas.textContent =
-            `Quantidade de contas salvas: ${info.qtdContasUsuario}`;
-        cabecalhoNome.textContent = `Bem-vindo, ${info.nomeUsuario}`;
-    })
-    .catch(erro => {
-        console.error('Erro ao carregar o perfil:', erro);
+if (avatarSalvo) {
+    imagemPerfil.src = avatarSalvo;
+}
+
+avatares.forEach((avatar) => {
+    avatar.addEventListener('click', () => {
+        imagemPerfil.src = avatar.src;
+        imagemPerfil.alt = avatar.alt;
+
+        localStorage.setItem('avatarPerfil', avatar.getAttribute('src'));
+
+        fundoModal.classList.add('oculto');
     });
+});
+
+const formAlterarSenha = document.querySelector('#formAlterarSenha');
+
+formAlterarSenha.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    const senhaAtual = formAlterarSenha.elements.senhaAtual.value;
+    const novaSenha = formAlterarSenha.elements.novaSenha.value;
+    const confirmarSenha = formAlterarSenha.elements.confirmarSenha.value;
+
+    if (!senhaAtual || !novaSenha || !confirmarSenha) {
+        alert('Preencha todos os campos.');
+        return;
+    }
+
+    if (novaSenha !== confirmarSenha) {
+        alert('A confirmação da nova senha não corresponde.');
+        return;
+    }
+
+    if (senhaAtual === novaSenha) {
+        alert('A nova senha deve ser diferente da senha atual.');
+        return;
+    }
+
+    // tem q integrar com back ainda
+});

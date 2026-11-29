@@ -2,18 +2,21 @@
     box-sizing: border-box;
 }
 :root {
-    color-scheme: dark;
-    --bg: #050914;
-    --bg-sidebar: #0D1321;
-    --bg-right: #070b15;
-    --card: #0b1220;
-    --field: #050914;
-    --line: #1a2438;
-    --text: #f1f5f9;
-    --text-muted: #94A3B8;
-    --muted-2: #8391a8;
-    --cyan: #22d3ee;
-    --blue: #3b82f6;
+    color-scheme: light;
+    --bg: #F7F5EC;
+    --bg-sidebar: #FFFFFF;
+    --bg-right: #F7F5EC;
+    --card: #FFFFFF;
+    --field: #FAFBD8;
+    --line: #E5E8DF;
+    --text: #333B34;
+    --text-muted: #7B857C;
+    --muted-2: #9AA49B;
+    --primary: #285943;
+    --primary-hover: #367454;
+    --accent: #E99A52;
+    --danger: #DC6464;
+    --ok: #5B9B70;
     --display: "Space Grotesk", "Inter", system-ui, sans-serif;
     --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     box-sizing: border-box;
@@ -36,26 +39,37 @@ html, body {
     background: var(--field);
     border: 1px solid var(--line);
     border-radius: 8px;
-    height: 25px;
-    width: 250px;
+    height: 42px;
+    width: 280px;
     padding: 0px 12px;
-}
-.buttons{
-    background: var(--blue);
-    border: 1px solid var(--blue);
-    border-radius: 8px;
-    height: 25px;
-    width: 120px;
     color: var(--text);
+    font-family: var(--body);
+    outline: none;
+}
+
+.inputs:focus {
+    border-color: var(--primary);
+}
+
+.buttons{
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    height: 42px;
+    width: 160px;
+    color: white;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 0 40px rgba(59, 130, 246, .35);
+    transition: background .2s;
 }
+
+.buttons:hover {
+    background: var(--primary-hover);
+}
+
 .linhaVertical{
-    width: 1px;
-    height: 250px;
-    background: var(--line);
+    display: none;
 }
 #sidebar {
     width: 250px;
@@ -84,8 +98,8 @@ div#logo img {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 2px solid var(--blue);
-    box-shadow: 0 0 40px rgba(59, 130, 246, .35);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 15px rgba(40, 89, 67, .18);
 }
 div#menu{
     display: flex;
@@ -96,11 +110,12 @@ button.botaoSelecionado {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #172554;
-    border: 1px solid #1D4ED8;
+    padding: 0 12px;
+    background: rgba(40, 89, 67, .10);
+    border: 1px solid rgba(40, 89, 67, .20);
     border-radius: 8px;
     height: 40px;
-    color: var(--text);
+    color: var(--primary);
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
@@ -109,6 +124,7 @@ button.botaoSidebar {
     display: flex;
     align-items: center;
     gap: 12px;
+    padding: 0 12px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 8px;
@@ -117,7 +133,14 @@ button.botaoSidebar {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+    transition: background .2, color .2s;
 }
+
+button.botaoSidebar:hover {
+    background: rgba(40, 89, 67, .08);
+    color: var(--primary);
+}
+
 div#logout{
     height: 80px;
     display: flex;
@@ -140,12 +163,13 @@ div#logout{
     display: flex;
     align-items: center;
     padding: 0px 20px;
-    color: var(--cyan);
+    color: var(--primary);
 }
 div#blocos{
-    display: flex;
-    gap: 30px;
+    align-items: flex-start;
+    padding: 20px;
 }
+
 div.perfil{
     display: flex;
     align-items: center;
@@ -153,8 +177,11 @@ div.perfil{
     padding: 20px;
 }
 .perfil img{
-    height: 200px;
-    width: 200px;
+    height: 140px;
+    width: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--line);
 }
 div.perfil div p#nomeUsuario{
     font-size: 24px;
@@ -171,7 +198,7 @@ div.perfil div #trocarIMG{
     border: none;
 }
 div#info{
-    padding-left: 80px;
+    padding-left: 40px;
 }
 div#info form#formAlterarSenha{
     display: flex;
@@ -234,5 +261,135 @@ div#info form#formAlterarSenha{
 
 .opcoes-avatares img:hover {
     transform: scale(1.08);
-    border-color: var(--cyan);
+    border-color: var(--primary);
+}
+
+/* ===== Organização da tela de perfil ===== */
+
+#corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#cabecalho {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px 40px;
+    margin-bottom: 30px;
+}
+
+.perfil {
+    width: min(850px, calc(100% - 80px));
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 32px;
+    margin: 0 auto 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+.perfil img {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #E5EEDC;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.perfil .titulos {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#trocarIMG {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-family: var(--body);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+#trocarIMG:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+#blocos {
+    width: min(850px, calc(100% - 80px));
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 28px 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    display: block;
+}
+
+#info {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+#emailUsuario {
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+#info > p:nth-of-type(2) {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+#formAlterarSenha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#formAlterarSenha .inputs {
+    width: min(100%, 420px);
+    box-sizing: border-box;
+    height: 46px;
+}
+
+#formAlterarSenha .buttons {
+    min-width: 170px;
+    height: 44px;
+    margin-top: 6px;
+}
+
+@media (max-width: 650px) {
+    .perfil,
+    #blocos {
+        width: calc(100% - 32px);
+        padding: 22px;
+    }
+
+    .perfil {
+        gap: 18px;
+    }
+
+    .perfil img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .perfil .titulos {
+        font-size: 18px;
+    }
+
+    #cabecalho {
+        padding: 24px 20px;
+    }
 }
