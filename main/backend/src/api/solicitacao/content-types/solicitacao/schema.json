@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "solicitacoes",
+  "info": {
+    "singularName": "solicitacao",
+    "pluralName": "solicitacoes",
+    "displayName": "Solicitacao",
+    "description": "Solicitações de alimentos realizadas por instituições"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quantidadeSolicitada": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "pendente",
+        "aprovada",
+        "recusada",
+        "cancelada"
+      ],
+      "default": "pendente",
+      "required": true
+    },
+    "dataSolicitacao": {
+      "type": "datetime",
+      "required": true
+    },
+    "doacao": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::doacao.doacao",
+      "inversedBy": "solicitacoes"
+    },
+    "instituicao": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}
