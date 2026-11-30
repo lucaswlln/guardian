@@ -1,13 +1,13 @@
-# Guardian
+### Mesa Solidária
+### Aplicação web de extensão voltada para conectar doadores de alimentos a instituições que precisam recebê-los, combatendo o desperdício e a insegurança alimentar.
 
-## A simple password manager, designed as academic project. The goal is to practice web development and become more familiar with cybersecurity concepts.
 
-### Current Tecnologies:
-- HTML5
-- CSS3
-- JavaScript
+### Tecnologias:
 
-### Status: In development.
+HTML5, CSS3 e JavaScript (Frontend em main/frontend)
+Strapi 5.64.0 e SQLite (Backend em main/backend)
+
+### Status: Concluído (aguardando validação final e entrega).
 
 ### License:
 
