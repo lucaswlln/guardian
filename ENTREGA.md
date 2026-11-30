@@ -1,68 +1,62 @@
-### Entrega Final — Mesa Solidária
+### Entrega Final
 
-### 1. Identificação do Projeto
+1. Como executar o projeto
 
-- Nome: Mesa Solidária
+- Pré-requisitos:
 
-- Objetivo: Plataforma web de extensão para conectar pessoas que desejam doar alimentos a instituições que precisam recebê-los.
+Node.js (>= 22.0.0 <= 26.x.x, conforme main/backend/package.json) e npm (>= 6.0.0) configurados no PATH
+Git
+Servidor HTTP local para o frontend (ex.: extensão Live Server no VS Code, npx serve ou similar), pois os scripts utilizam type="module"
 
-- Integrantes:
-  Jean Nickolas
-  Lucas Willian
+1.1 Iniciar o backend (Strapi + SQLite):
 
-- Branch de entrega: branch-lucasw -> Pull Request para main
+- powershell
+- cd main/backend
+- npm install
+- npm run develop
+- O banco SQLite já está incluído em main/backend/.tmp/data.db com os papéis e dados iniciais.
+- A API ficará disponível em http://localhost:1337 (e o painel admin do Strapi em http://localhost:1337/admin).
 
-### 2. Tecnologias Utilizadas
+1.2 Iniciar o frontend:
 
-- Frontend: HTML5, CSS3 e JavaScript (ES Modules) em main/frontend
+- Confira se main/frontend/view/config.js aponta para http://localhost:1337.
+- Sirva a pasta main/frontend com um servidor HTTP local (ex.: abrindo main/frontend/index.html ou main/frontend/view/html/index.html pelo Live Server).
+- Não abra os arquivos .html diretamente via file://, pois os navegadores bloqueiam módulos ES (<script type="module">) nesse modo.
 
-- Backend: Strapi 5.64.0 em main/backend
+2. Credenciais de acesso para teste
 
-- Banco de dados: SQLite (main/backend/.tmp/data.db, incluído no repositório conforme orientação da disciplina)
-
-### 3. Entidades e Relacionamentos (3 entidades)
-
-- User (plugin::users-permissions.user): estendida com nome, papel, nomeInstituicao e avatar.
-
-- Doacao (api::doacao.doacao): alimento, quantidade, validade, localRetirada, status (disponivel, esgotada, cancelada). Relacionada (manyToOne) ao doador (User) e (oneToMany) às solicitacoes.
-
-- Solicitacao (api::solicitacao.solicitacao): quantidadeSolicitada, status (pendente, aprovada, recusada, cancelada), dataSolicitacao. Relacionada (manyToOne) à doacao (Doacao) e à instituicao (User).
-
-### 4. Papéis de Usuário e Permissões
-
-- Visitante (Public): consulta doações disponíveis (index.html), faz login e cadastro público (restrito a doador e instituicao).
-- Doador (doador): cadastra, edita, cancela e exclui suas doações e aprova/recusa solicitações recebidas (minhasDoacoes.html).
-- Instituição (instituicao): consulta doações disponíveis, envia solicitações (index.html) e acompanha/cancela solicitações pendentes (minhasSolicitacoes.html).
-- Moderador (moderador): visualiza todas as doações e solicitações e pode cancelar doações irregulares (index.html).
-
-### 5. Como Executar Localmente
-
-- Backend (Strapi)
-
-- Acessar main/backend.
-
-- Instalar dependências: npm install
-
-- Iniciar o servidor: npm run develop
-
-- API disponível em http://localhost:1337 (painel admin em http://localhost:1337/admin).
-Frontend
- 
-- Abrir a pasta main/frontend usando um servidor HTTP local (ex.: extensão Live Server no VS Code).
-
-Obs.: não abrir diretamente via file://, pois os scripts usam <script type="module">.
-
-A URL da API está configurada em main/frontend/view/config.js (http://localhost:1337).
-
-### 6. Credenciais de Teste (Aplicação)
-
-- Usuários criados automaticamente pelo bootstrap do Strapi (main/backend/src/index.js):
+- Os três papéis da aplicação são criados automaticamente pelo bootstrap em main/backend/src/index.js e já constam no banco main/backend/.tmp/data.db:
 
 - Doador: doador@mesasolidaria.org | Senha: Password123!
 - Instituição: instituicao@mesasolidaria.org | Senha: Password123!
-- Moderador: moderador@mesasolidaria.org | Senha: Password123!
+ -Moderador: moderador@mesasolidaria.org | Senha: Password123!
 
-### 7. Uso de Inteligência Artificial
+- Além disso, a página inicial (index.html) é pública para consulta de doações disponíveis, e o cadastro público (cadastro.html) permite criar novas contas apenas com os papéis doador ou instituicao.
 
-- Ferramenta de IA utilizada como apoio técnico para revisão de código, estruturação das entidades/controllers no Strapi 5, organização das etapas de desenvolvimento e elaboração da documentação de entrega.
-- Todo o código e as regras de negócio foram revisados pelos integrantes da equipe.
+3. Uso de ferramentas de Inteligência Artificial
+
+- Utilizamos assistentes de IA (ex.: Gemini / Antigravity — ajuste conforme as ferramentas usadas pela dupla) como apoio técnico durante o desenvolvimento:
+
+- Auxílio na adaptação do projeto base anterior (Guardian) para a proposta do Mesa Solidária utilizando Strapi 5.64.0;
+- Apoio na estruturação das entidades (Doacao e Solicitacao), relacionamentos, extensão do plugin users-permissions e regras de permissão por papel;
+- Revisão de código frontend/backend, diagnóstico de ambiente (PATH do Node.js no Windows) e organização da documentação de entrega.
+
+- Todas as implementações e regras de negócio foram acompanhadas e revisadas pelos integrantes da equipe.
+
+4. Maiores dificuldades encontradas
+- Migração de tecnologia e propósito: adaptar um frontend herdado de um projeto anterior (Guardian, voltado para gerenciamento de senhas com backend Java) para uma plataforma de doação de alimentos com backend em Strapi 5.64.0.
+- Controle de papéis e permissões no Strapi 5: separar os papéis da aplicação (doador, instituicao, moderador) dos administradores do painel interno do Strapi, garantindo bloqueio de criação pública de moderadores e controle de acesso por proprietário do registro.
+- Consistência entre doações e solicitações: garantir a atualização atômica da quantidade disponível ao aprovar uma solicitação e o bloqueio de alterações inválidas.
+- Ambiente local e hardware: configuração inicial do PATH do Node.js no Windows e travamentos de hardware durante a execução do strapi develop em máquina com pouca memória/CPU.
+
+5. Limitações conhecidas
+- O frontend exige execução via servidor HTTP local (como Live Server) por utilizar ES Modules (type="module"), não funcionando via protocolo file://.
+- Não há envio de e-mail para recuperação de senha ou confirmação de cadastro (email_confirmation desabilitado); a troca de senha é feita apenas na tela de perfil com o usuário autenticado.
+- O papel moderador possui visualização de todas as doações/solicitações e cancelamento de doações pela página inicial, sem tela administrativa dedicada no frontend para gerenciamento/CRUD de usuários.
+- Em razão de travamentos de hardware na máquina local durante a etapa final, a validação completa em execução na máquina do autor desta entrega ficou limitada, sendo recomendada a conferência final em ambiente estável.
+
+6. Tecnologias e bibliotecas utilizadas
+- Frontend: HTML5, CSS3, JavaScript (ES Modules, fetch API, localStorage), Google Fonts (Inter e Space Grotesk)
+- Backend: Node.js, Strapi 5.64.0 (@strapi/strapi), @strapi/plugin-users-permissions (5.64.0), @strapi/database (5.64.0)
+- Banco de dados: SQLite com better-sqlite3 (12.11.1), arquivo main/backend/.tmp/data.db
+- Versionamento: Git e GitHub
