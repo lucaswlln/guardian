@@ -2,7 +2,12 @@
 ### Aplicação web de extensão voltada para conectar doadores de alimentos a instituições que precisam recebê-los, combatendo o desperdício e a insegurança alimentar.
 
 
-### Tecnologias:
+### Tecnologias utilizadas:
+- HTML5
+- CSS3
+- JavaScript
+- Java
+- SQL
 
 HTML5, CSS3 e JavaScript (Frontend em main/frontend)
 Strapi 5.64.0 e SQLite (Backend em main/backend)
