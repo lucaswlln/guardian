@@ -1,5 +1,7 @@
 ### Entrega Final
 
+IMPORTANTE: Professor, o projeto apresenta uma proposta de um gerenciador de senhas, mas, percebemos que nossas entidades não fariam sentido de serem tipos diferentes de usuários, não tinhamos entendido completamente essa parte do requisito do projeto, então, alteramos a temática do nosso projeto. As informações sobre o novo projeto estão no README.md do repo do nosso projeto.
+
 1. Como executar o projeto
 
 - Pré-requisitos:
